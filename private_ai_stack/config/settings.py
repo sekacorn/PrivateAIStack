@@ -6,6 +6,9 @@ from urllib.parse import unquote, urlparse
 from pydantic import Field, ValidationError, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+IN_MEMORY_DATABASE_URL = "memory://local"
+"""A non-durable store for development and tests. Refused in production."""
+
 # The development database the bundled Compose file creates. Its password is
 # public, so production refuses any DSN that uses it (it is not a secret).
 DEVELOPMENT_DATABASE_PASSWORD = "private_ai_stack"  # nosec B105 # noqa: S105
@@ -173,6 +176,11 @@ class Settings(BaseSettings):
         if self.environment == "production" and "database_url" not in self.model_fields_set:
             raise ValueError(
                 "DATABASE_URL must be set when environment is production; the built-in development database URL is not allowed"
+            )
+        if self.environment == "production" and self.database_url == IN_MEMORY_DATABASE_URL:
+            raise ValueError(
+                "DATABASE_URL memory://local is a non-durable in-memory store, which is not allowed "
+                "when environment is production; set DATABASE_URL to a PostgreSQL database"
             )
         if self.environment == "production" and _uses_development_password(self.database_url):
             raise ValueError(
