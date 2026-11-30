@@ -15,6 +15,7 @@ from private_ai_stack.config.settings import (
     DEVELOPMENT_DATABASE_PASSWORD,
     DEVELOPMENT_DATABASE_URL,
     Settings,
+    SettingsError,
     get_settings,
 )
 
@@ -63,7 +64,7 @@ def test_production_with_unset_database_url_fails(monkeypatch: pytest.MonkeyPatc
     monkeypatch.setenv("API_KEY", API_KEY)
     with pytest.raises(ValidationError, match="DATABASE_URL must be set when environment is production"):
         Settings()
-    with pytest.raises(ValidationError):
+    with pytest.raises(SettingsError):
         _start_app()
 
 
@@ -73,7 +74,7 @@ def test_production_with_default_dsn_fails(monkeypatch: pytest.MonkeyPatch) -> N
     monkeypatch.setenv("DATABASE_URL", DEVELOPMENT_DATABASE_URL)
     with pytest.raises(ValidationError, match="built-in development password"):
         Settings()
-    with pytest.raises(ValidationError):
+    with pytest.raises(SettingsError):
         _start_app()
 
 

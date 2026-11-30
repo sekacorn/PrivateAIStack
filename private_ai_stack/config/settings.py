@@ -1,9 +1,13 @@
 from functools import lru_cache
 from pathlib import Path
+from typing import Any
 from urllib.parse import unquote, urlparse
 
-from pydantic import Field, field_validator, model_validator
+from pydantic import Field, ValidationError, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+IN_MEMORY_DATABASE_URL = "memory://local"
+"""A non-durable store for development and tests. Refused in production."""
 
 # The development database the bundled Compose file creates. Its password is
 # public, so production refuses any DSN that uses it (it is not a secret).
@@ -173,6 +177,11 @@ class Settings(BaseSettings):
             raise ValueError(
                 "DATABASE_URL must be set when environment is production; the built-in development database URL is not allowed"
             )
+        if self.environment == "production" and self.database_url == IN_MEMORY_DATABASE_URL:
+            raise ValueError(
+                "DATABASE_URL memory://local is a non-durable in-memory store, which is not allowed "
+                "when environment is production; set DATABASE_URL to a PostgreSQL database"
+            )
         if self.environment == "production" and _uses_development_password(self.database_url):
             raise ValueError(
                 "DATABASE_URL uses the built-in development password, which is not allowed "
@@ -181,9 +190,45 @@ class Settings(BaseSettings):
         return self
 
 
+class SettingsError(ValueError):
+    """Settings could not be loaded.
+
+    Carries only sanitized details: each problem's field location and
+    message, never an input value. The pydantic ValidationError it replaces is
+    not attached (``__cause__`` and ``__context__`` are both None), because
+    that error keeps the raw inputs, which can include the DSN and the API key.
+    """
+
+    def __init__(self, details: tuple[tuple[str, str], ...]) -> None:
+        self.details = details
+        lines = "\n".join(f"  {location}: {message}" for location, message in details)
+        super().__init__(f"Invalid settings ({len(details)} problem{'s' if len(details) != 1 else ''}):\n{lines}")
+
+
+def _sanitized_details(error: ValidationError) -> tuple[tuple[str, str], ...]:
+    details = []
+    for item in error.errors(include_input=False, include_url=False, include_context=False):
+        location = ".".join(str(part) for part in item["loc"]) or "settings"
+        details.append((location, str(item["msg"])))
+    return tuple(details)
+
+
+def load_settings(**overrides: Any) -> Settings:
+    """Build Settings, raising SettingsError (a ValueError) instead of pydantic's ValidationError."""
+
+    details: tuple[tuple[str, str], ...] = ()
+    try:
+        return Settings(**overrides)
+    except ValidationError as error:
+        details = _sanitized_details(error)
+    # Raised outside the except block on purpose: raising inside it, even with
+    # "from None", would still set __context__ to the ValidationError.
+    raise SettingsError(details)
+
+
 @lru_cache
 def get_settings() -> Settings:
-    settings = Settings()
+    settings = load_settings()
     settings.audit_dir.mkdir(parents=True, exist_ok=True)
     settings.reports_dir.mkdir(parents=True, exist_ok=True)
     settings.export_dir.mkdir(parents=True, exist_ok=True)

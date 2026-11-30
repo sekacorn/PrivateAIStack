@@ -6,7 +6,7 @@ to do in the meantime. Fixed issues move to the [changelog](../CHANGELOG.md).
 
 ## Request validation errors echo the submitted input
 
-**Status:** open. Present in every published version through 0.2.0b6.
+**Status:** open. Present in every published version through 0.2.0b7.
 
 **What happens.** When a request body fails validation, the API answers `422`
 with a `details.errors` list taken directly from the validator. Each entry

@@ -2,6 +2,35 @@
 
 ## Unreleased
 
+## 0.2.0b7 - 2026-11-30
+
+Settings errors no longer carry raw input values, and production refuses the
+non-durable in-memory store.
+
+### Behavior change
+- **Settings loading raises `SettingsError` instead of pydantic's
+  `ValidationError`.** This covers API startup (`get_settings()`) and the CLI.
+  `SettingsError` is a `ValueError`. It holds only each problem's field
+  location and message (`error.details`), never an input value. Neither its
+  `__cause__` nor its `__context__` refers to the original `ValidationError`,
+  which kept every input, including the DSN and the API key, in `errors()` and
+  `json()`. Calling `Settings(...)` directly still raises `ValidationError`.
+- **With `PRIVATE_AI_STACK_ENVIRONMENT=production`, `DATABASE_URL=memory://local`
+  is refused** at startup. It is a non-durable store whose data is lost on
+  restart. The error says to set `DATABASE_URL` to a PostgreSQL database and
+  repeats no secret. Development and test modes keep `memory://local`.
+- `README-DEPLOYMENT.md` now says the bundled Compose file is for development
+  only, and that production needs your own `DATABASE_URL`.
+
+### Upgrade advice
+- Code that catches `pydantic.ValidationError` from settings loading
+  (`get_settings()`) must now catch `ValueError` or
+  `private_ai_stack.config.settings.SettingsError`. Code that already catches
+  `ValueError` keeps working.
+- A production deployment that uses `DATABASE_URL=memory://local` must switch to
+  a PostgreSQL `DATABASE_URL` with a password of your own before upgrading. It
+  will not start until it does.
+
 ## 0.2.0b6 - 2026-11-30
 
 Production mode no longer accepts the built-in database password. This fixes
