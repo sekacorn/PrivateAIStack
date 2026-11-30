@@ -4,7 +4,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
 
-ARG PRIVATEAISTACK_SPEC="privateaistack[postgres,observability]==0.2.0b7"
+ARG PRIVATEAISTACK_SPEC="privateaistack[postgres,observability]==0.2.0b8"
 
 RUN addgroup --system app && adduser --system --ingroup app app
 WORKDIR /app
