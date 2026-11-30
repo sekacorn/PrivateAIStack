@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+## 0.2.0b6 - 2026-11-30
+
+Production mode no longer accepts the built-in database password. This fixes
+the known issue "The default database URL contains a built-in password",
+present in every published version through 0.2.0b5.
+
+### Behavior change
+- **With `PRIVATE_AI_STACK_ENVIRONMENT=production`, the API and CLI refuse to
+  start** if `DATABASE_URL` is unset, or if its password is the built-in
+  development password that the bundled Compose file uses (`private_ai_stack`,
+  with any user, host or database). The error names `DATABASE_URL` and says what
+  to do. It never repeats the DSN or the password.
+- Development and test modes are unchanged. The default DSN and the bundled
+  Compose stack, which runs in development mode, keep working as before.
+
+### Upgrade advice
+- Before upgrading a production deployment, set `DATABASE_URL` yourself, with a
+  database password of your own. A deployment that relied on the default, or
+  that reuses the development password, will stop at startup until you do.
+
 ## 0.2.0b5 - 2026-11-25
 
 Portable memory. The knowledge store can be exported as `agent-memory.v1`,
