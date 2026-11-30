@@ -886,14 +886,14 @@ def memory_export(
     """
     import asyncio
 
-    from private_ai_stack.config.settings import Settings
+    from private_ai_stack.config.settings import load_settings
     from private_ai_stack.memory.portable import export_agent_memory
     from private_ai_stack.memory.store import MemoryStore
 
     try:
         if exclude and not exclude_reason.strip():
             raise CliError("--exclude needs --exclude-reason.", INVALID_INPUT)
-        settings = Settings()
+        settings = load_settings()
         audit = AuditWriter(settings.audit_dir / "audit.jsonl", max_record_bytes=settings.max_audit_record_bytes) if exclude else None
 
         async def run() -> Any:
