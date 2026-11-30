@@ -2,6 +2,29 @@
 
 ## Unreleased
 
+## 0.2.0b8 - 2026-11-30
+
+Request validation errors no longer echo the submitted input. This fixes the
+known issue "Request validation errors echo the submitted input", present in
+every published version through 0.2.0b7.
+
+### Behavior change
+- **`422` response bodies no longer include `input` or `ctx`** (or `url`). Each
+  entry in `details.errors` now has exactly `loc`, `msg` and `type`. `loc` and
+  `type` are unchanged, and so is the status code.
+- Built-in error types whose message comes only from the schema (for example
+  `missing`, `string_too_long`, `int_parsing`) keep their `msg`.
+- Errors from custom validators (`value_error`, `assertion_error`, custom
+  error types), and parsing errors whose message carries a detail (for example
+  `json_invalid`), now have the fixed `msg` "Invalid value.". Those messages
+  could contain the submitted value. Use `loc` and `type` to tell errors apart.
+- The validation error handler logs nothing.
+
+### Upgrade advice
+- A client that read `details.errors[].input` or `details.errors[].ctx` from a
+  `422` response must stop relying on them. A client that matched on the text
+  of a custom validator's `msg` should match on `type` and `loc` instead.
+
 ## 0.2.0b7 - 2026-11-30
 
 Settings errors no longer carry raw input values, and production refuses the

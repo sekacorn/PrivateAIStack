@@ -27,4 +27,4 @@ The Compose file loads `.env.example` and then optional `.env` overrides. Copy `
 
 The bundled Compose file is for development only: production needs your own `DATABASE_URL`, with a password of your own, and the API refuses to start in production without it.
 
-The API Dockerfile installs `privateaistack[postgres,observability]==0.2.0b7`. Override `PRIVATEAISTACK_SPEC` during Docker build if you need to test a local wheel or a different released version.
+The API Dockerfile installs `privateaistack[postgres,observability]==0.2.0b8`. Override `PRIVATEAISTACK_SPEC` during Docker build if you need to test a local wheel or a different released version.
