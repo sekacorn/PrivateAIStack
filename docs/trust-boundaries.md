@@ -1,6 +1,6 @@
 # Trust Boundaries
 
-Status: `0.2.0b6` Beta candidate trust-boundary documentation.
+Status: `0.2.0b7` Beta candidate trust-boundary documentation.
 
 ```text
 User or CI

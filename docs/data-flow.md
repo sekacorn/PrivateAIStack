@@ -1,6 +1,6 @@
 # Data Flow
 
-Status: `0.2.0b6` Beta candidate data-flow documentation.
+Status: `0.2.0b7` Beta candidate data-flow documentation.
 
 ## Agent Task Flow
 
