@@ -1,9 +1,22 @@
 from functools import lru_cache
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# The development database the bundled Compose file creates. Its password is
+# public, so production refuses any DSN that uses it (it is not a secret).
+DEVELOPMENT_DATABASE_PASSWORD = "private_ai_stack"  # nosec B105 # noqa: S105
+DEVELOPMENT_DATABASE_URL = f"postgresql://private_ai_stack:{DEVELOPMENT_DATABASE_PASSWORD}@postgres:5432/private_ai_stack"
+
+
+def _uses_development_password(dsn: str) -> bool:
+    try:
+        password = urlparse(dsn).password
+    except ValueError:
+        return False
+    return password is not None and unquote(password) == DEVELOPMENT_DATABASE_PASSWORD
 
 
 class Settings(BaseSettings):
@@ -25,7 +38,7 @@ class Settings(BaseSettings):
     api_port: int = 8000
     api_key: str | None = None
 
-    database_url: str = "postgresql://private_ai_stack:private_ai_stack@postgres:5432/private_ai_stack"
+    database_url: str = DEVELOPMENT_DATABASE_URL
     ollama_base_url: str = "http://ollama:11434"
     ollama_model: str = "qwen2.5:3b"
     ollama_timeout_seconds: float = 120.0
@@ -155,6 +168,16 @@ class Settings(BaseSettings):
             raise ValueError("environment must be development, test, or production")
         if self.environment == "production" and self.api_key is None:
             raise ValueError("api_key is required when environment is production")
+        # Messages never repeat the DSN or any part of it.
+        if self.environment == "production" and "database_url" not in self.model_fields_set:
+            raise ValueError(
+                "DATABASE_URL must be set when environment is production; the built-in development database URL is not allowed"
+            )
+        if self.environment == "production" and _uses_development_password(self.database_url):
+            raise ValueError(
+                "DATABASE_URL uses the built-in development password, which is not allowed "
+                "when environment is production; set DATABASE_URL with a password of your own"
+            )
         return self
 
 
