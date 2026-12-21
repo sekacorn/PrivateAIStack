@@ -1,5 +1,7 @@
 # PrivateAIStack
 
+**English** · [简体中文](https://github.com/sekacorn/PrivateAIStack/blob/master/README.zh-CN.md) · [日本語](https://github.com/sekacorn/PrivateAIStack/blob/master/README.ja.md) · [한국어](https://github.com/sekacorn/PrivateAIStack/blob/master/README.ko.md) · [Español](https://github.com/sekacorn/PrivateAIStack/blob/master/README.es.md) · [Português (Brasil)](https://github.com/sekacorn/PrivateAIStack/blob/master/README.pt-BR.md) · [Français](https://github.com/sekacorn/PrivateAIStack/blob/master/README.fr.md) · [Deutsch](https://github.com/sekacorn/PrivateAIStack/blob/master/README.de.md) · [العربية](https://github.com/sekacorn/PrivateAIStack/blob/master/README.ar.md)
+
 ### A local-first AI stack for controlled model execution, explicit RAG persistence, auditability, and reproducible development deployment.
 
 PrivateAIStack is a local-first Beta candidate for running governed AI-agent workflows on infrastructure you control. It uses FastAPI, Forge from `agentforge-oss`, Ollama, PostgreSQL/pgvector, portable audit records, deterministic code-quality tools, and optional OpenTelemetry tracing.
