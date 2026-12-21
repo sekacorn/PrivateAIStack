@@ -8,7 +8,8 @@
   <a href="README.es.md">Español</a> ·
   <a href="README.pt-BR.md">Português (Brasil)</a> ·
   <a href="README.fr.md">Français</a> ·
-  <strong>Deutsch</strong>
+  <strong>Deutsch</strong> ·
+  <a href="README.ar.md">العربية</a>
 </p>
 
 **Ein Local-first-KI-Stack: kontrollierte Modellausführung, explizite RAG-Persistenz, Prüfbarkeit und reproduzierbare Entwicklungsbereitstellung.**

@@ -1,6 +1,6 @@
 # PrivateAIStack
 
-**English** · [简体中文](https://github.com/sekacorn/PrivateAIStack/blob/master/README.zh-CN.md) · [日本語](https://github.com/sekacorn/PrivateAIStack/blob/master/README.ja.md) · [한국어](https://github.com/sekacorn/PrivateAIStack/blob/master/README.ko.md) · [Español](https://github.com/sekacorn/PrivateAIStack/blob/master/README.es.md) · [Português (Brasil)](https://github.com/sekacorn/PrivateAIStack/blob/master/README.pt-BR.md) · [Français](https://github.com/sekacorn/PrivateAIStack/blob/master/README.fr.md) · [Deutsch](https://github.com/sekacorn/PrivateAIStack/blob/master/README.de.md)
+**English** · [简体中文](https://github.com/sekacorn/PrivateAIStack/blob/master/README.zh-CN.md) · [日本語](https://github.com/sekacorn/PrivateAIStack/blob/master/README.ja.md) · [한국어](https://github.com/sekacorn/PrivateAIStack/blob/master/README.ko.md) · [Español](https://github.com/sekacorn/PrivateAIStack/blob/master/README.es.md) · [Português (Brasil)](https://github.com/sekacorn/PrivateAIStack/blob/master/README.pt-BR.md) · [Français](https://github.com/sekacorn/PrivateAIStack/blob/master/README.fr.md) · [Deutsch](https://github.com/sekacorn/PrivateAIStack/blob/master/README.de.md) · [العربية](https://github.com/sekacorn/PrivateAIStack/blob/master/README.ar.md)
 
 ### A local-first AI stack for controlled model execution, explicit RAG persistence, auditability, and reproducible development deployment.
 

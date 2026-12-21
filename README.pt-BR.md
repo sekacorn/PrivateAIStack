@@ -8,7 +8,8 @@
   <a href="README.es.md">Español</a> ·
   <strong>Português (Brasil)</strong> ·
   <a href="README.fr.md">Français</a> ·
-  <a href="README.de.md">Deutsch</a>
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.ar.md">العربية</a>
 </p>
 
 **Uma pilha de IA local em primeiro lugar: execução controlada de modelos, persistência explícita para RAG, auditabilidade e implantação de desenvolvimento reproduzível.**

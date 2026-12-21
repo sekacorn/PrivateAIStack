@@ -8,7 +8,8 @@
   <a href="README.es.md">Español</a> ·
   <a href="README.pt-BR.md">Português (Brasil)</a> ·
   <strong>Français</strong> ·
-  <a href="README.de.md">Deutsch</a>
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.ar.md">العربية</a>
 </p>
 
 **Une pile d'IA locale d'abord : exécution contrôlée des modèles, persistance RAG explicite, auditabilité et déploiement de développement reproductible.**
